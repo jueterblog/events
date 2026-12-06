@@ -68,18 +68,6 @@ function buildExtraFilters() {
     renderEvents();
   });
   filtersEl.appendChild(barrierfreiBtn);
-
-  // Divider + pill link to the Immer wieder page
-  const divider2 = document.createElement("span");
-  divider2.className = "filter-divider";
-  divider2.innerHTML = `<img src="sprout.png" alt="">`;
-  filtersEl.appendChild(divider2);
-
-  const immerWiederLink = document.createElement("a");
-  immerWiederLink.className = "chip";
-  immerWiederLink.href = "immer-wieder.html";
-  immerWiederLink.textContent = "Immer wieder";
-  filtersEl.appendChild(immerWiederLink);
 }
 
 function buildMonthFilters() {
@@ -229,7 +217,7 @@ function renderEvents() {
     const statusHtml = statusLabels.map(label => `<span>${label}</span>`).join('');
     const isWeekly = event.recurrence === "weekly";
     const recurrenceHtml = isWeekly
-      ? `<div class="event-recurrence"><a class="event-link" href="immer-wieder.html">alle regelmäßigen Angebote</a></div>`
+      ? ''
       : RECURRENCE_LABELS[event.recurrence]
         ? `<div class="event-recurrence" style="font-weight:700;">${RECURRENCE_LABELS[event.recurrence]}</div>`
         : '';

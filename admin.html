@@ -206,7 +206,7 @@
       <span class="meta" id="nl-count"></span>
     </div>
     <div id="nl-event-list"></div>
-    <p id="nl-empty" class="details" style="display:none;">Keine freigegebenen Events vorhanden.</p>
+    <p id="nl-empty" class="details" style="display:none;">Keine freigegebenen Events für diesen und kommende Monate vorhanden.</p>
     <div class="form-actions">
       <button class="btn btn-primary" id="nl-generate">Newsletter generieren</button>
     </div>
@@ -940,15 +940,18 @@ function getUpcomingMonthBounds() {
   const nextYear = m === 11 ? y + 1 : y;
   const start = new Date(nextYear, nextMonth, 1);
   const end = new Date(nextYear, nextMonth + 1, 0);
-  const toIso = (d) => d.toISOString().slice(0, 10);
+  const toIso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   return { start: toIso(start), end: toIso(end), label: `${DE_MONTHS[nextMonth]} ${nextYear}` };
 }
 
 function renderNewsletterSelect() {
   const listEl = document.getElementById('nl-event-list');
   const emptyEl = document.getElementById('nl-empty');
+  // Only events from the first day of the current month onwards
+  const nowD = new Date();
+  const monthStart = `${nowD.getFullYear()}-${String(nowD.getMonth() + 1).padStart(2, '0')}-01`;
   const approved = events
-    .filter((e) => e.status === 'approved')
+    .filter((e) => e.status === 'approved' && (e.event_end_date || e.event_date || '') >= monthStart)
     .sort((a, b) => {
       const dtA = `${a.event_date || ''}T${(a.start_time || '00:00').slice(0, 5)}`;
       const dtB = `${b.event_date || ''}T${(b.start_time || '00:00').slice(0, 5)}`;
